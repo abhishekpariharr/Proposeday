@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Just a Question</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background: linear-gradient(
+        180deg,
+        #fbcfe8,
+        #f9a8d4,
+        #f472b6
+      );
+      color: #5a2a3c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .fade {
+      opacity: 0;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    .step {
+      transition: opacity 0.6s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .btn-soft {
+      border: 1px solid #5a2a3c;
+      color: #5a2a3c;
+      border-radius: 30px;
+      padding: 8px 28px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .btn-soft:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container text-center fade px-3">
+
+    <!-- STEP 1 -->
+    <div id="step1" class="step">
+      <p class="fs-5 mb-4">
+        Today isn’t about fixing things.
+      </p>
+
+      <button class="btn-soft"
+              onclick="nextStep(1)">
+        Continue
+      </button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" class="step hidden">
+      <p class="fs-6 mb-4">
+        It’s about being honest,
+        gentle,
+        and letting things move
+        at their own pace.
+      </p>
+
+      <button class="btn-soft"
+              onclick="nextStep(2)">
+        Continue
+      </button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" class="step hidden">
+      <p class="fs-5 mb-3">
+        When you feel ready —
+      </p>
+
+      <p class="fs-6">
+        can we talk again,
+        slowly,
+        without rushing
+        or forcing anything?
+      </p>
+
+      <p class="fs-6 mt-3 opacity-75">
+        No pressure. No expectations.
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    function nextStep(step) {
+      document.getElementById("step" + step).classList.add("hidden");
+      document.getElementById("step" + (step + 1)).classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
